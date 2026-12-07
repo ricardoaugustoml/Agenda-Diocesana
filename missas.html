@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missas | Diocese de Campina Grande</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=Mulish:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #08004a;
+      --dourado: #d6b86c;
+      --azul-texto: #174a7c;
+      --fundo: #f3f4f8;
+      --borda: #d8d8d8;
+      --texto: #222;
+      --branco: #fff;
+      --fonte-titulo: "Alegreya", Georgia, "Times New Roman", serif;
+      --fonte-rodape: "Mulish", Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      background: var(--branco);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Cabeçalho ---------- */
+    .cabecalho {
+      background: var(--azul);
+      color: var(--branco);
+    }
+
+    .cabecalho-interno {
+      width: min(1300px, 94%);
+      min-height: 260px;
+      margin: 0 auto;
+      padding: 30px 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .redes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .rede {
+      display: block;
+      width: 52px;
+      height: 52px;
+      background-image: url("Imagem.jpg");
+      background-repeat: no-repeat;
+      background-size: 1785px 937px;
+      background-position-y: -122px;
+      mix-blend-mode: lighten;
+    }
+
+    .rede-facebook  { background-position-x: -300px; }
+    .rede-instagram { background-position-x: -353px; }
+    .rede-twitter   { background-position-x: -405px; }
+    .rede-youtube   { background-position-x: -457px; }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brasao {
+      width: 130px;
+      height: 161px;
+      flex: 0 0 130px;
+      background-image: url("Imagem.jpg");
+      background-repeat: no-repeat;
+      background-size: 1700px 893px;
+      background-position: -657px -63px;
+      mix-blend-mode: lighten;
+    }
+
+    .brasao.com-arquivo {
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+      mix-blend-mode: normal;
+    }
+
+    .brasao.largo {
+      width: 360px;
+      height: 140px;
+      flex: 0 0 360px;
+    }
+
+    .marca.sem-texto .marca-texto { display: none; }
+
+    .marca-texto {
+      font-family: var(--fonte-titulo);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .marca-texto strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .busca-site {
+      justify-self: end;
+      width: min(290px, 100%);
+      display: flex;
+      border: 2px solid var(--branco);
+    }
+
+    .busca-site input {
+      flex: 1;
+      min-width: 0;
+      height: 58px;
+      padding: 0 12px;
+      border: 0;
+      color: var(--branco);
+      background: transparent;
+      font: inherit;
+      font-size: 20px;
+    }
+
+    .busca-site input::placeholder { color: #dcdcdc; }
+
+    .busca-site button {
+      width: 54px;
+      border: 0;
+      color: var(--branco);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .busca-site svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    /* ---------- Menu dourado ---------- */
+    .menu { background: var(--dourado); }
+
+    .menu ul {
+      width: min(1300px, 94%);
+      min-height: 62px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px 26px;
+      list-style: none;
+    }
+
+    .menu a {
+      color: var(--branco);
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Página ---------- */
+    .pagina {
+      width: min(1300px, 94%);
+      margin: 28px auto 50px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .aba {
+      display: inline-block;
+      margin-left: 44px;
+      padding: 12px 26px;
+      color: var(--branco);
+      background: var(--azul);
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .titulo-pagina {
+      padding: 18px 20px 16px;
+      background: var(--fundo);
+      border-bottom: 4px solid var(--dourado);
+    }
+
+    .titulo-pagina h1 {
+      margin: 0;
+      color: var(--azul-texto);
+      font-size: 40px;
+      line-height: 1.2;
+    }
+
+    .titulo-pagina p { margin: 6px 0 0; font-size: 17px; }
+
+    .area {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--fundo);
+    }
+
+    .painel {
+      padding: 28px;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+    }
+
+    .painel h2 {
+      margin: 0 0 18px;
+      color: var(--azul-texto);
+      font-size: 32px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .instrucao {
+      margin: 0 0 22px;
+      padding: 14px 18px;
+      background: #eaf1f8;
+      border-left: 6px solid var(--azul-texto);
+      border-radius: 4px;
+    }
+
+    .formulario {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: end;
+    }
+
+    .campo label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .campo select,
+    .campo input {
+      width: 100%;
+      height: 58px;
+      padding: 0 12px;
+      border: 1px solid #8a8a8a;
+      border-radius: 6px;
+      color: var(--texto);
+      background: var(--branco);
+      font: inherit;
+    }
+
+    .campo select:focus,
+    .campo input:focus,
+    .botao:focus,
+    .busca-site input:focus,
+    .busca-site button:focus,
+    .cartao:focus,
+    .rodape a:focus,
+    .semana summary:focus,
+    .link-mapa:focus {
+      outline: 3px solid #e2b93b;
+      outline-offset: 2px;
+    }
+
+    .botoes {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .botao {
+      min-height: 56px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .botao-pesquisar {
+      color: var(--branco);
+      background: var(--azul-texto);
+    }
+
+    .botao-pesquisar:hover { background: #0f3a63; }
+
+    .botao-limpar {
+      color: var(--texto);
+      background: #e6e8ec;
+    }
+
+    #mensagem {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 6px;
+    }
+
+    #mensagem:empty { display: none; }
+
+    .mensagem-info {
+      color: #123b5e;
+      background: #eaf1f8;
+    }
+
+    .mensagem-erro {
+      color: #842029;
+      background: #f8d7da;
+    }
+
+    .resultados {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    /* ---------- Ficha da paróquia ---------- */
+    .resultado {
+      padding: 18px;
+      border: 1px solid var(--borda);
+      border-left: 6px solid var(--dourado);
+      border-radius: 6px;
+    }
+
+    .resultado h3 {
+      margin: 0;
+      color: var(--azul-texto);
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .resultado p {
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .resultado .cidade-ficha {
+      margin: 2px 0 0;
+      color: #5b6b7d;
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .ficha-dados {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin: 14px 0 4px;
+      font-size: 17px;
+    }
+
+    .dado { overflow-wrap: anywhere; }
+
+    .dado-largo { grid-column: 1 / -1; }
+
+    .dado .rotulo {
+      display: block;
+      color: #5b6b7d;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .dado a { color: var(--azul-texto); }
+
+    /* Endereço com botão do Google Maps */
+    .endereco-linha {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .endereco-texto {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .dado a.link-mapa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      min-height: 46px;
+      padding: 0 18px 0 14px;
+      color: #ffffff;
+      background: #174a7c;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 1;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .dado a.link-mapa:hover {
+      background: #0f3a63;
+      transform: scale(1.05);
+    }
+
+    .link-mapa svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+    }
+
+    .horarios {
+      margin-top: 12px !important;
+      padding: 12px 14px;
+      background: #eaf1f8;
+      border-radius: 6px;
+    }
+
+    .horarios .hora {
+      display: inline-block;
+      margin: 4px 8px 0 0;
+      padding: 2px 14px;
+      color: var(--branco);
+      background: var(--azul-texto);
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .semana {
+      margin-top: 10px;
+      font-size: 17px;
+    }
+
+    .semana summary {
+      color: var(--azul-texto);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .semana .linhas { margin-top: 8px; }
+
+    .semana .linhas div { padding: 2px 0; }
+
+    /* ---------- 7 cards laterais ---------- */
+    .lateral {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cartao {
+      position: relative;
+      height: 146px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 14px;
+      color: var(--branco);
+      background: #1c1530;
+      text-decoration: none;
+    }
+
+    .cartao .foto-biblia {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Película roxa escura sobre a foto, mais forte à esquerda onde fica o texto */
+    .cartao::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(90deg, rgba(28, 18, 58, 0.55) 0%, rgba(28, 18, 58, 0.15) 70%),
+        rgba(28, 18, 58, 0.25);
+    }
+
+    .cartao:hover::after {
+      background:
+        linear-gradient(90deg, rgba(28, 18, 58, 0.35) 0%, rgba(28, 18, 58, 0) 70%);
+    }
+
+    .cartao .icone {
+      position: relative;
+      z-index: 1;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+    }
+
+    .cartao .icone .traco {
+      fill: none;
+      stroke: var(--branco);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cartao .icone .cheio { fill: var(--branco); }
+
+    .cartao .icone .detalhe {
+      fill: none;
+      stroke: #1c1530;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .cartao-texto {
+      position: relative;
+      z-index: 1;
+      font-family: var(--fonte-titulo);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.12;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ---------- Barra inferior (rodapé) ---------- */
+    .rodape {
+      position: relative;
+      color: var(--branco);
+      background: var(--azul);
+      font-family: var(--fonte-rodape);
+    }
+
+    .rodape-interno {
+      width: min(1100px, 94%);
+      margin: 0 auto;
+      padding: 28px 0 0;
+      display: grid;
+      grid-template-columns: auto auto 320px;
+      column-gap: 60px;
+      justify-content: center;
+      align-items: start;
+    }
+
+    .rodape .marca { margin-top: 26px; }
+
+    .rodape .marca-texto {
+      font-size: 36px;
+      font-weight: 400;
+    }
+
+    .rodape .marca-texto strong {
+      margin-top: 4px;
+      font-size: 46px;
+      font-weight: 800;
+    }
+
+    .rodape-links h2 {
+      margin: 0 0 6px;
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .rodape-links ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rodape-links a {
+      color: var(--branco);
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+
+    .rodape-links a:hover { text-decoration: underline; }
+
+    .rodape-contato {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .rodape-redes {
+      display: flex;
+      gap: 4px;
+    }
+
+    .rodape-redes a {
+      display: block;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+
+    .rodape-redes svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rodape-redes .aro {
+      fill: #1a1550;
+      stroke: var(--dourado);
+      stroke-width: 2.5;
+    }
+
+    .rodape-redes .aro-youtube {
+      fill: #d41f33;
+      stroke: none;
+    }
+
+    .rodape-redes .glifo {
+      fill: #f1e6c4;
+      stroke: none;
+    }
+
+    .rodape-redes .glifo-linha {
+      fill: none;
+      stroke: #f1e6c4;
+      stroke-width: 1.8;
+    }
+
+    .rodape-redes .glifo-youtube { fill: var(--branco); }
+    .rodape-redes .glifo-youtube-seta { fill: #d41f33; }
+
+    .fale-conosco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 320px;
+      max-width: 100%;
+      height: 52px;
+      color: var(--branco);
+      background: #a58a5f;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .fale-conosco:hover { background: #937a52; }
+
+    .rodape-copyright {
+      margin: 0;
+      padding: 34px 20px 22px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .rodape-seta {
+      position: absolute;
+      right: 3%;
+      bottom: 22px;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: var(--branco);
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Telas menores ---------- */
+    @media (max-width: 980px) {
+      .cabecalho-interno {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .busca-site { justify-self: center; }
+
+      .pagina { grid-template-columns: 1fr; }
+
+      .lateral { grid-template-columns: 1fr 1fr; }
+
+      .menu ul { justify-content: center; }
+
+      .rodape-interno {
+        grid-template-columns: 1fr;
+        row-gap: 26px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .rodape .marca { margin-top: 0; }
+
+      .rodape-contato { margin-top: 0; }
+
+      .rodape-seta { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 18px; }
+
+      .brasao {
+        width: 90px;
+        height: 111px;
+        flex-basis: 90px;
+        background-size: 1177px 618px;
+        background-position: -455px -44px;
+      }
+
+      .brasao.com-arquivo {
+        background-size: contain;
+        background-position: center;
+      }
+
+      .brasao.largo {
+        width: 240px;
+        height: 95px;
+        flex-basis: 240px;
+      }
+
+      .marca-texto { font-size: 28px; }
+      .marca-texto strong { font-size: 40px; }
+
+      .rodape .marca-texto { font-size: 26px; }
+      .rodape .marca-texto strong { font-size: 34px; }
+
+      .titulo-pagina h1 { font-size: 28px; }
+      .painel { padding: 18px; }
+      .painel h2 { font-size: 23px; }
+      .aba { margin-left: 12px; font-size: 24px; }
+
+      .formulario { grid-template-columns: 1fr; }
+
+      .ficha-dados { grid-template-columns: 1fr; }
+
+      .botoes .botao { flex: 1 1 100%; }
+
+      .lateral { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <div class="redes">
+        <a class="rede rede-facebook" href="#" aria-label="Facebook"></a>
+        <a class="rede rede-instagram" href="#" aria-label="Instagram"></a>
+        <a class="rede rede-twitter" href="#" aria-label="Twitter"></a>
+        <a class="rede rede-youtube" href="#" aria-label="YouTube"></a>
+      </div>
+
+      <div id="marca" class="marca">
+        <div id="brasao" class="brasao" role="img" aria-label="Brasão da Diocese de Campina Grande"></div>
+        <div class="marca-texto">
+          Diocese de
+          <strong>Campina<br>Grande</strong>
+        </div>
+      </div>
+
+      <form class="busca-site" role="search" onsubmit="return false;">
+        <input type="search" placeholder="Pesquise..." aria-label="Pesquisar no site">
+        <button type="submit" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="6"></circle>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <ul>
+      <li><a href="#">Diocese CG ↓</a></li>
+      <li><a href="#">Atendimento nas paróquias</a></li>
+      <li><a href="#">Vicariatos e comissões ↓</a></li>
+      <li><a href="#">Formação ↓</a></li>
+      <li><a href="#">Documentos ↓</a></li>
+      <li><a href="#">Pastorais e movimentos ↓</a></li>
+    </ul>
+  </nav>
+
+  <main class="pagina">
+    <section>
+      <div class="aba">Missas</div>
+
+      <div class="titulo-pagina">
+        <h1>Diocese de Campina Grande</h1>
+        <p>Informações dos dias e horários das missas</p>
+      </div>
+
+      <div class="area">
+        <div class="painel">
+          
+
+          <p class="instrucao">
+            Selecione uma cidade — ou “Todas as cidades” — e uma data.
+            O horário é opcional.
+          </p>
+
+          <form id="formBusca" class="formulario">
+            <div class="campo">
+              <label for="cidade">Cidade (obrigatória)</label>
+              <select id="cidade" required>
+                <option value="">Selecione uma cidade</option>
+                <option value="TODAS">Todas as cidades</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="data">Data da missa (obrigatória)</label>
+              <input id="data" type="date" required>
+            </div>
+
+            <div class="campo">
+              <label for="horario">Horário (opcional)</label>
+              <select id="horario">
+                <option value="">Todos os horários do dia</option>
+              </select>
+            </div>
+
+            <div class="botoes">
+              <button class="botao botao-pesquisar" type="submit">Pesquisar</button>
+              <button class="botao botao-limpar" type="reset">Limpar busca</button>
+            </div>
+          </form>
+
+          <div id="mensagem" role="status" aria-live="polite"></div>
+          <div id="resultados" class="resultados"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="lateral" aria-label="Links da Diocese">
+
+      <!-- 1. Paróquias -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5"></circle>
+          <polyline class="traco" points="12,6.5 12,12 15.8,14.2"></polyline>
+        </svg>
+        <span class="cartao-texto">Paróquias</span>
+      </a>
+
+      <!-- 2. Missas e Confissões (volta para a página de entrada) -->
+      <a class="cartao" href="index.html">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5"></circle>
+          <polyline class="traco" points="12,6.5 12,12 15.8,14.2"></polyline>
+        </svg>
+        <span class="cartao-texto">Missas,<br>Confissões<br>e Batismo</span>
+      </gr_replace>
+      </a>
+
+      <!-- 3. Programa Hora Católica -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5"></circle>
+          <polyline class="traco" points="12,6.5 12,12 15.8,14.2"></polyline>
+        </svg>
+        <span class="cartao-texto">Programa Hora<br>Católica</span>
+      </a>
+
+      <!-- 4. Programa Bom dia Irmãos -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="cheio" d="M4 2h16v20l-2.7-1.8L14.7 22l-2.7-1.8L9.3 22l-2.6-1.8L4 22z"></path>
+          <line class="detalhe" x1="8" y1="7.5" x2="16" y2="7.5"></line>
+          <line class="detalhe" x1="8" y1="11.5" x2="16" y2="11.5"></line>
+          <line class="detalhe" x1="8" y1="15.5" x2="16" y2="15.5"></line>
+        </svg>
+        <span class="cartao-texto">Programa Bom<br>dia Irmãos</span>
+      </a>
+
+      <!-- 5. Downloads -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5" stroke-dasharray="3.4 2.6"></circle>
+          <line class="traco" x1="12" y1="6.5" x2="12" y2="15"></line>
+          <polyline class="traco" points="8.2,11.6 12,15.4 15.8,11.6"></polyline>
+        </svg>
+        <span class="cartao-texto">Downloads</span>
+      </a>
+
+      <!-- 6. Os 250 anos da Matriz -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="cheio" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
+          <path class="detalhe" d="M14 2.5V8h5.5"></path>
+          <line class="detalhe" x1="8" y1="13" x2="16" y2="13"></line>
+          <line class="detalhe" x1="8" y1="17" x2="14" y2="17"></line>
+        </svg>
+        <span class="cartao-texto">Os 250 anos da<br>Matriz</span>
+      </a>
+
+      <!-- 7. Hinário Litúrgico -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="cheio" d="M6 2h12v20l-6-4.4L6 22z"></path>
+        </svg>
+        <span class="cartao-texto">Hinário<br>Litúrgico</span>
+      </a>
+
+    </aside>
+  </main>
+
+  <!-- ---------- Barra inferior ---------- -->
+  <footer class="rodape">
+    <div class="rodape-interno">
+
+      <div class="marca">
+        <div class="brasao" role="img" aria-label="Brasão da Diocese de Campina Grande"></div>
+        <div class="marca-texto">
+          Diocese de
+          <strong>Campina<br>Grande</strong>
+        </div>
+      </div>
+
+      <nav class="rodape-links" aria-label="Diocese CG">
+        <h2>Diocese CG</h2>
+        <ul>
+          <li><a href="#">Cúria Diocesana</a></li>
+          <li><a href="#">O Clero</a></li>
+          <li><a href="#">Padroeira</a></li>
+          <li><a href="#">Congregações</a></li>
+          <li><a href="#">Seminários</a></li>
+          <li><a href="#">Paróquias</a></li>
+          <li><a href="#">Locais para eventos</a></li>
+        </ul>
+      </nav>
+
+      <div class="rodape-contato">
+        <div class="rodape-redes">
+
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro" cx="24" cy="24" r="21.5"></circle>
+              <path class="glifo" transform="translate(12 12)" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21z"></path>
+            </svg>
+          </a>
+
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro" cx="24" cy="24" r="21.5"></circle>
+              <rect class="glifo-linha" x="15" y="15" width="18" height="18" rx="5"></rect>
+              <circle class="glifo-linha" cx="24" cy="24" r="4.4"></circle>
+              <circle class="glifo" cx="29.4" cy="18.6" r="1.1"></circle>
+            </svg>
+          </a>
+
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro" cx="24" cy="24" r="21.5"></circle>
+              <path class="glifo" transform="translate(12 12)" d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.3 1.8-2.2-.8.5-1.7.8-2.6 1-.7-.8-1.8-1.3-3-1.3-2.3 0-4.1 1.8-4.1 4.1 0 .3 0 .6.1.9-3.4-.2-6.4-1.8-8.4-4.3-.4.6-.6 1.3-.6 2.1 0 1.4.7 2.7 1.8 3.4-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2 2.8 3.8 2.8-1.4 1.1-3.2 1.8-5.1 1.8-.3 0-.7 0-1-.1 1.8 1.2 4 1.8 6.3 1.8 7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z"></path>
+            </svg>
+          </a>
+
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro-youtube" cx="24" cy="24" r="23"></circle>
+              <rect class="glifo-youtube" x="12.5" y="16" width="23" height="16" rx="5"></rect>
+              <path class="glifo-youtube-seta" d="M21 20.2v7.6l7-3.8z"></path>
+            </svg>
+          </a>
+
+        </div>
+
+        <a class="fale-conosco" href="#">Fale conosco</a>
+      </div>
+
+    </div>
+
+    <p class="rodape-copyright">Copyright - Diocese de Campina Grande - PB</p>
+
+    <svg class="rodape-seta" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 3.5v17l13-8.5z"></path>
+    </svg>
+  </footer>
+
+  <script>
+    /* ---------- Brasão (cabeçalho e rodapé): arquivos locais primeiro, depois o site da Diocese ---------- */
+    function procurarImagem(caminhos, aoEncontrar) {
+      var i = 0;
+
+      function tentar() {
+        if (i >= caminhos.length) { return; }
+
+        var teste = new Image();
+        teste.onload = function () { aoEncontrar(caminhos[i], teste); };
+        teste.onerror = function () { i++; tentar(); };
+        teste.src = caminhos[i];
+      }
+
+      tentar();
+    }
+
+    procurarImagem(
+      [
+        "brasao-diocese.png", "brasao.png", "logo-diocese.png", "logo.png",
+        "imagens/brasao-diocese.png", "img/brasao-diocese.png",
+        "images/brasao-diocese.png", "assets/brasao-diocese.png",
+        "https://diocesecg.org/_next/image?url=%2Fimages%2Flogo.png&w=384&q=75",
+        "https://diocesecg.org/images/logo.png"
+      ],
+      function (caminho, imagem) {
+        var brasoes = document.querySelectorAll(".brasao");
+        var largo = imagem.naturalWidth / imagem.naturalHeight > 1.6;
+
+        Array.prototype.forEach.call(brasoes, function (brasao) {
+          brasao.style.backgroundImage = 'url("' + caminho + '")';
+          brasao.classList.add("com-arquivo");
+
+          if (largo) {
+            brasao.classList.add("largo");
+            var marca = brasao.closest(".marca");
+            if (marca) { marca.classList.add("sem-texto"); }
+          }
+        });
+      }
+    );
+
+    /*
+      Dados das paróquias (planilhas Dados_Paroquias.xlsx e Missas.xlsx).
+
+      horarios: lista de horários fixos de cada dia da semana, na ordem
+      domingo, segunda, terça, quarta, quinta, sexta, sábado.
+      mensais: missas só em certas semanas do mês.
+        dia = número do dia da semana (0 domingo ... 6 sábado)
+        semanas = quais ocorrências do mês (1 = primeira, 3 = terceira...)
+    */
+    var paroquias = [
+      {
+        cidade: "Alagoa Nova",
+        nome: "Paróquia de Santa Ana",
+        paroco: "Padre Flávio Pereira dos Santos",
+        endereco: "Rua Monsenhor José Borges de Carvalho, S/N - Centro",
+        telefone: "(83) 98792-5235",
+        email: "pqdesantaanaan@gmail.com",
+        instagram: "@paroquiadesantaana",
+        youtube: "http://www.youtube.com/@paroquiadesantaanaan",
+        padroeiroCidade: "Santa Ana", diaCidade: "26/07",
+        padroeiroParoquia: "Santa Ana", diaParoquia: "26/07",
+        horarios: [["08:00", "19:30"], [], [], ["19:30"], [], [], ["19:30"]],
+        mensais: [{ dia: 5, semanas: [1], hora: "08:00" }]
+      },
+      {
+        cidade: "Alcantil",
+        nome: "Paróquia de São José",
+        paroco: "Frei Givaldo Domingos de Oliveira",
+        endereco: "Avenida São José, 182 - Centro",
+        telefone: "(83) 98852-2009",
+        email: "paroquiadesjalcantil@gmail.com",
+        instagram: "@paroquiadesaojosealcantil",
+        youtube: "http://www.youtube.com/@paroquiadesaojosealcantil9391",
+        padroeiroCidade: "São José", diaCidade: "19/03",
+        padroeiroParoquia: "São José", diaParoquia: "19/03",
+        horarios: [["17:30"], [], [], [], [], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "12:00" }]
+      },
+      {
+        cidade: "Amparo",
+        nome: "Comunidade São Sebastião",
+        paroco: "Padre Gustavo Ferreira de Sousa",
+        endereco: "Rua Vereador Cícero Soares, S/N",
+        telefone: "(83) 99983-6325",
+        email: "nossasenhora018@gmail.com",
+        instagram: "@pascomamparo",
+        youtube: "https://www.youtube.com/@paroquiapratapb",
+        padroeiroCidade: "São Sebastião", diaCidade: "20/01",
+        padroeiroParoquia: "São Sebastião", diaParoquia: "20/01",
+        horarios: [[], [], [], ["19:30"], [], [], ["19:30"]],
+        mensais: []
+      },
+      {
+        cidade: "Barra de Santana",
+        nome: "Paróquia de Santa Ana e São Joaquim",
+        paroco: "José Marcos Ferreira de Queiroga",
+        endereco: "Rua Apolônia Lídia Barreto, Centro",
+        telefone: "(83) 99969-2253",
+        email: "paroquia_santanaesaojoaquim@hotmail.com",
+        instagram: "@paroquiasantaanaesaojoaquim",
+        youtube: "",
+        padroeiroCidade: "Santa Ana e São Joaquim", diaCidade: "26/07",
+        padroeiroParoquia: "Santa Ana e São Joaquim", diaParoquia: "26/07",
+        horarios: [["10:00"], [], [], ["19:00"], [], [], []],
+        mensais: []
+      },
+      {
+        cidade: "Barra de Santa Rosa",
+        nome: "Paróquia Nossa Senhora da Conceição e Santa Rosa de Lima",
+        paroco: "Padre Danilo César de Sousa Bezerra",
+        endereco: "Praça Frei Martinho, S/N - Centro",
+        telefone: "(83) 99141-8344",
+        email: "paroquianscsrl@gmail.com",
+        instagram: "@pascombsr",
+        youtube: "http://www.youtube.com/@pascombsr",
+        padroeiroCidade: "Nossa Senhora da Conceição e Santa Rosa de Lima", diaCidade: "08/12 e 23/08",
+        padroeiroParoquia: "Nossa Senhora da Conceição", diaParoquia: "08/12",
+        horarios: [["08:00", "19:30"], [], [], ["19:30"], [], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "17:00" }]
+      },
+      {
+        cidade: "Barra de São Miguel",
+        nome: "Paróquia de São Miguel Arcanjo",
+        paroco: "Padre José Claudino Limeira",
+        endereco: "Praça Ismael Mahon, S/N - Centro",
+        telefone: "(83) 3358-1108",
+        email: "psmiguelarcanj.bsm@gmail.com",
+        instagram: "@paroquiadesaomiguelarcanjobsm",
+        youtube: "http://www.youtube.com/@paroquiadesaomiguelarcanjobsm",
+        padroeiroCidade: "São Miguel Arcanjo", diaCidade: "29/09",
+        padroeiroParoquia: "São Miguel Arcanjo", diaParoquia: "29/09",
+        horarios: [["09:00", "19:30"], [], [], ["19:30"], [], [], []],
+        mensais: []
+      },
+      {
+        cidade: "Boa Vista",
+        nome: "Paróquia do Bom Jesus dos Martírios",
+        paroco: "Padre Saulo Rodrigues Pinto",
+        endereco: "Rua Bom Jesus, 46 - Centro",
+        telefone: "(83) 98233-2156",
+        email: "paroquiabomjesusdosmartirios@hotmail.com",
+        instagram: "@pascombjmbv",
+        youtube: "http://www.youtube.com/@pascombjmbv",
+        padroeiroCidade: "Bom Jesus dos Martírios", diaCidade: "28/11",
+        padroeiroParoquia: "Bom Jesus dos Martírios (último domingo do mês de novembro)", diaParoquia: "28/11",
+        horarios: [["08:00", "19:00"], [], [], [], ["19:00"], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "18:00" }]
+      },
+      {
+        cidade: "Boqueirão",
+        nome: "Paróquia Nossa Senhora do Desterro",
+        paroco: "Padre João Igor Pereira Alves de Sales",
+        endereco: "Rua José Rodrigues, 10 - Centro",
+        telefone: "(83) 99403-8591",
+        email: "paroquiadodesterro@gmail.com",
+        instagram: "@paroquiansdesterro",
+        youtube: "http://www.youtube.com/@paroquiansdesterropascom",
+        padroeiroCidade: "Nossa Senhora do Desterro", diaCidade: "31/01",
+        padroeiroParoquia: "Nossa Senhora do Desterro", diaParoquia: "31/01",
+        horarios: [["08:00", "19:30"], ["19:30"], ["19:30"], ["19:30"], ["19:30"], ["19:30"], ["06:30"]],
+        mensais: []
+      },
+      {
+        cidade: "Cabaceiras",
+        nome: "Paróquia de Nossa Senhora da Conceição e São Bento",
+        paroco: "Padre André da Silva Morais",
+        endereco: "Rua Joaquim Gomes Henriques, S/N - Centro",
+        telefone: "(83) 98633-7179",
+        email: "pnscsaobento@hotmail.com",
+        instagram: "@pascomcabaceiras",
+        youtube: "http://www.youtube.com/@paroquiadecabaceiras",
+        padroeiroCidade: "Nossa Senhora da Conceição e São Bento", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora da Conceição e São Bento", diaParoquia: "08/12 e 11/07",
+        horarios: [["09:00"], [], [], [], [], [], []],
+        mensais: [
+          { dia: 5, semanas: [1], hora: "17:30" },
+          { dia: 6, semanas: [1], hora: "07:00" }
+        ]
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia São João Maria Vianney e São Sebastião",
+        paroco: "Padre Leandro Márcio de Normandia",
+        endereco: "Rua Estelita Cruz, 2300 - Alto Branco",
+        telefone: "(83) 3065-3161",
+        email: "psjmv.saosebastiao@gmail.com",
+        instagram: "@paroquiadoaltobranco",
+        youtube: "http://www.youtube.com/@pascomsjmvss",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "São Sebastião", diaParoquia: "20/01",
+        horarios: [["10:00", "17:00"], [], ["17:30"], ["17:30"], ["17:30"], ["17:30"], []],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Seminário São João Maria Vianney",
+        paroco: "Padre Leandro Márcio de Normandia",
+        endereco: "Rua Estelita Cruz, 307 - Alto Branco",
+        telefone: "(83) 3065-0894",
+        email: "psjmv.saosebastiao@gmail.com",
+        instagram: "@seminariosjmvianney",
+        youtube: "http://www.youtube.com/@pascomsjmvss",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "São João Maria Vianney", diaParoquia: "04/08",
+        horarios: [["08:00", "19:00"], ["06:00"], ["06:00"], ["06:00"], ["06:00"], ["06:00"], ["19:30"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia do Sagrado Coração de Jesus",
+        paroco: "Padre Márcio Henrique Mendes Fernandes",
+        endereco: "Rua Luiz Sodré Filho, 685 - Catolé",
+        telefone: "(83) 99867-5833",
+        email: "pscjcatole61@gmail.com",
+        instagram: "@sagradocoracaocg",
+        youtube: "http://www.youtube.com/@PSCJCATOLE",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Sagrado Coração de Jesus", diaParoquia: "primeira sexta-feira após o Corpus Christi",
+        horarios: [["09:00", "11:00", "17:00", "19:00"], [], ["18:00"], ["18:00"], ["19:00"], ["18:00"], ["19:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia Nossa Senhora da Conceição - Galante",
+        paroco: "Padre João Jorge Rietveld",
+        endereco: "Rua Vereador Antônio Alves Pimentel, S/N - Galante",
+        telefone: "(83) 99347-0533",
+        email: "paroquiadegalante@gmail.com",
+        instagram: "@paroquiagalante",
+        youtube: "http://www.youtube.com/@paroquianossasenhoradaconc372",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora da Conceição", diaParoquia: "08/12",
+        horarios: [["08:00", "19:30"], [], [], ["19:30"], [], [], ["19:30"]],
+        mensais: [{ dia: 5, semanas: [1], hora: "19:30" }]
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Capela Nossa Senhora do Carmo - Fazenda do Sol",
+        paroco: "Padre Sérgio Leite",
+        endereco: "BR 230 Km 143.5 - Santa Terezinha",
+        telefone: "(83) 3338-2737",
+        email: "fazendadosolcampinagrandepb@gmail.com",
+        instagram: "@fazendadosol",
+        youtube: "https://www.youtube.com/@padresergioleite_fazendadosol",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora do Carmo", diaParoquia: "16/07",
+        horarios: [["08:30", "11:00"], [], ["07:30"], [], ["07:30"], ["19:30"], ["17:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia Santíssima Trindade",
+        paroco: "Padre José Jorge Santos Rodrigues",
+        endereco: "Rua João Quirino, 1100",
+        telefone: "(83) 3337-7473",
+        email: "paroquiasantissimatrindadecg@gmail.com",
+        instagram: "@paroquiatrindadecg",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Santíssima Trindade", diaParoquia: "31/05",
+        horarios: [["09:00", "11:00", "16:30", "19:00"], ["12:00"], ["12:00"], ["12:00"], ["12:00", "19:30"], ["12:00"], ["17:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia São José",
+        paroco: "Padre Henrique Benjamim Pereira Nascimento",
+        endereco: "Rua Campos Sales, 623",
+        telefone: "(83) 3322-2970",
+        email: "psaojosecg@yahoo.com.br",
+        instagram: "@paroquiasaojosecg",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "São José", diaParoquia: "19/03",
+        horarios: [["07:00", "11:00", "17:00", "19:00"], ["19:00"], [], ["19:00"], ["19:00"], ["19:00"], ["19:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia São Francisco de Assis",
+        paroco: "Padre Ednaldo Gomes da Silva",
+        endereco: "Avenida Almirante Barroso, 1681 - Cruzeiro",
+        telefone: "(83) 2148-6349",
+        email: "saofrancisco.cruzeirocg@gmail.com",
+        instagram: "@pascomsaofranciscocruzeiro",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "São Francisco", diaParoquia: "04/10",
+        horarios: [["08:00", "12:00", "19:30"], ["06:00"], ["06:00"], ["06:00"], ["06:00", "19:30"], ["06:00"], ["06:00", "19:30"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia Jesus Libertador",
+        paroco: "Padre Daniel Araújo Linhares",
+        endereco: "Rua José Moisés Medeiros Neto, 369 - Malvinas",
+        telefone: "(83) 3339-1230",
+        email: "jesuslibertador.cg@gmail.com",
+        instagram: "@paroquiajesuslibertadorjl",
+        youtube: "https://www.youtube.com/@paroquiajesuslibertadorcg",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Cristo Rei", diaParoquia: "22/11",
+        horarios: [["08:00", "19:00"], [], ["17:30"], ["17:30"], ["17:30"], ["17:30"], []],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia de Nossa Senhora das Dores e São Lucas",
+        paroco: "Padre Eude Gomes de Araújo",
+        endereco: "Rua Antônio Chagas de Araújo, S/N - Sítio Estreito",
+        telefone: "(83) 98667-3960",
+        email: "paroquiadasdoresesaolucas@gmail.com",
+        instagram: "@paroq.nsdoresesaolucas",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora das Dores", diaParoquia: "15/09",
+        horarios: [["19:00"], [], [], [], [], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "19:30" }]
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia de Santo Antônio",
+        paroco: "Padre José Alexandre Moreira",
+        endereco: "Rua Santo Antônio, S/N - Santo Antônio",
+        telefone: "(83) 3321-2574",
+        email: "secretariasantoantoniocg@gmail.com",
+        instagram: "@santoantoniocg",
+        youtube: "www.youtube.com/@santoantonio-cg8612",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Santo Antônio", diaParoquia: "13/06",
+        horarios: [["07:00", "09:00", "19:00"], [], ["19:00"], ["19:00"], ["19:30"], ["19:00"], ["17:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia Nossa Senhora de Fátima",
+        paroco: "Padre Tiago de Macêdo Félix",
+        endereco: "Rua Ana Azevedo, S/N - Palmeira",
+        telefone: "(83) 3321-0799",
+        email: "pnsf.cg@gmail.com",
+        instagram: "@paroquiadefatimacg",
+        youtube: "http://www.youtube.com/@paroquiadefatimacg",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora de Fátima", diaParoquia: "13/05",
+        horarios: [["07:00", "11:00", "17:00"], [], ["17:00"], ["17:00"], ["17:00"], ["17:00"], ["19:30"]],
+        mensais: []
+      },
+      {
+        cidade: "Campina Grande",
+        nome: "Paróquia Nossa Senhora das Graças",
+        paroco: "Padre Fabiano Melo de Oliveira",
+        endereco: "Rua Pedro Serrão, S/N - Liberdade",
+        telefone: "(83) 3341-2880",
+        email: "paroquiansg51@yahoo.com.br",
+        instagram: "@pascomgracas",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora das Graças", diaParoquia: "27/11",
+        horarios: [["07:00", "10:30", "16:00", "19:00"], [], ["18:00"], ["18:00"], ["18:00"], ["18:00"], ["06:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Caturité",
+        nome: "Área Pastoral Nossa Senhora da Conceição",
+        paroco: "Padre João Igor Pereira Alves de Sales",
+        endereco: "Rua João Queiroga, S/N - Centro",
+        telefone: "(83) 98770-6881",
+        email: "paroquiaconceicaocaturite@gmail.com",
+        instagram: "@areapastoral.nsdaconceicao",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora da Conceição", diaCidade: "08/12",
+        padroeiroParoquia: "Nossa Senhora da Conceição", diaParoquia: "08/12",
+        horarios: [["17:00"], [], [], [], ["17:30"], [], []],
+        mensais: [
+          { dia: 0, semanas: [1], hora: "10:00" },
+          { dia: 5, semanas: [1], hora: "17:30" }
+        ]
+      },
+      {
+        cidade: "Congo",
+        nome: "Área Pastoral de Santa Ana",
+        paroco: "Padre Adriel David da Silva Falcão",
+        endereco: "Rua Honório Ferreira Quintans, S/N - Centro",
+        telefone: "(83) 99601-3027",
+        email: "areapastoraldocongo@gmail.com",
+        instagram: "@pascomdocongo",
+        youtube: "http://www.youtube.com/@areapastoraldesantanadocon3344",
+        padroeiroCidade: "Santa Ana", diaCidade: "26/07",
+        padroeiroParoquia: "Santa Ana", diaParoquia: "26/07",
+        horarios: [["09:30", "17:30"], [], [], [], ["12:00"], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "12:00" }]
+      },
+      {
+        cidade: "Cuité",
+        nome: "Paróquia Nossa Senhora das Mercês",
+        paroco: "Padre João Paulo Souto Victor",
+        endereco: "Rua Caetano Dantas Corrêa, 84 - Centro",
+        telefone: "(83) 99685-1632",
+        email: "paroquiadasmerces.cuite@gmail.com",
+        instagram: "@paroquiadasmerces",
+        youtube: "http://www.youtube.com/@paroquianossasenhoradasmer4249",
+        padroeiroCidade: "Nossa Senhora das Mercês", diaCidade: "24/09",
+        padroeiroParoquia: "Nossa Senhora das Mercês", diaParoquia: "24/09",
+        horarios: [["09:00", "19:30"], [], [], ["19:30"], [], [], []],
+        mensais: [
+          { dia: 5, semanas: [1], hora: "16:30" },
+          { dia: 6, semanas: [1, 3], hora: "09:00" }
+        ]
+      },
+      {
+        cidade: "Esperança",
+        nome: "Paróquia Nossa Senhora do Bom Conselho",
+        paroco: "Padre Luciano Guedes do Nascimento Silva",
+        endereco: "Avenida Manuel Rodrigues de Oliveira, S/N - Centro",
+        telefone: "(83) 3361-2053",
+        email: "paroquia.esperanca@hotmail.com",
+        instagram: "@paroquiabomconselho",
+        youtube: "http://www.youtube.com/@paroquiadobomconselhoesperanca",
+        padroeiroCidade: "Nossa Senhora do Bom Conselho", diaCidade: "26/04",
+        padroeiroParoquia: "Nossa Senhora do Bom Conselho", diaParoquia: "26/04",
+        horarios: [["07:00", "09:00", "16:00", "19:00"], ["07:00"], ["07:00"], ["19:00"], ["07:00"], ["07:00"], ["08:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Gurjão",
+        nome: "Paróquia de São Sebastião",
+        paroco: "Padre Manoel Cristino Silva das Chagas",
+        endereco: "Praça Major Raulino Maracajá, S/N - Centro",
+        telefone: "(83) 98658-4112",
+        email: "saosebastiaoparoquia28@gmail.com",
+        instagram: "@pascomsaosebastiaogj",
+        youtube: "",
+        padroeiroCidade: "São Sebastião", diaCidade: "20/01",
+        padroeiroParoquia: "São Sebastião", diaParoquia: "20/01",
+        horarios: [["08:00"], [], [], [], ["19:30"], [], ["19:30"]],
+        mensais: []
+      },
+      {
+        cidade: "Lagoa Seca",
+        nome: "Paróquia Nossa Senhora do Perpétuo Socorro",
+        paroco: "Padre Aparecido Francisco Camargo",
+        endereco: "Rua da Conceição, S/N - Centro",
+        telefone: "(83) 99343-7155",
+        email: "paroquiansps.lagoaseca@gmail.com",
+        instagram: "@paroquia_nsps",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora do Perpétuo Socorro", diaCidade: "15/08",
+        padroeiroParoquia: "Nossa Senhora do Perpétuo Socorro", diaParoquia: "15/08",
+        horarios: [["07:00", "09:00", "19:00"], [], [], ["19:00"], [], ["19:00"], ["19:00"]],
+        mensais: []
+      },
+      {
+        cidade: "Matinhas",
+        nome: "Área Pastoral de São Sebastião",
+        paroco: "Padre Flávio Pereira dos Santos",
+        endereco: "Avenida Governador Antônio Mariz, 78 - Centro",
+        telefone: "(83) 99896-7262",
+        email: "areapastoralsaosebastiao7@gmail.com",
+        instagram: "@saosebastiaomatinhas",
+        youtube: "",
+        padroeiroCidade: "São Sebastião", diaCidade: "20/01",
+        padroeiroParoquia: "São Sebastião", diaParoquia: "20/01",
+        horarios: [["10:00"], [], [], [], [], [], ["19:30"]],
+        mensais: [{ dia: 5, semanas: [1], hora: "16:00" }]
+      },
+      {
+        cidade: "Montadas",
+        nome: "Paróquia São José",
+        paroco: "Padre Francisco de Assis Meira",
+        endereco: "Rua Monsenhor João Coutinho, 02 - Centro",
+        telefone: "(83) 98831-4435",
+        email: "saojosemontadas@gmail.com",
+        instagram: "@paroquiamontadas",
+        youtube: "",
+        padroeiroCidade: "São José", diaCidade: "19/03",
+        padroeiroParoquia: "São José", diaParoquia: "19/03",
+        horarios: [["07:30", "19:00"], ["17:30"], ["17:30"], ["17:30"], ["19:00"], [], []],
+        mensais: [{ dia: 6, semanas: [1], hora: "16:00" }]
+      },
+      {
+        cidade: "Ouro Velho",
+        nome: "Comunidade de Nossa Senhora das Graças",
+        paroco: "Padre Gustavo Ferreira de Sousa",
+        endereco: "Praça Coronel Sérgio Dantas, S/N - Centro",
+        telefone: "(83) 99983-6324",
+        email: "nossasenhora018@gmail.com",
+        instagram: "@nossa.senhoradasgracas",
+        youtube: "https://www.youtube.com/@paroquiapratapb",
+        padroeiroCidade: "Nossa Senhora das Graças", diaCidade: "27/11",
+        padroeiroParoquia: "Nossa Senhora das Graças", diaParoquia: "27/11",
+        horarios: [["09:30"], [], [], ["19:00"], [], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "19:00" }]
+      },
+      {
+        cidade: "Parari",
+        nome: "Paróquia São José",
+        paroco: "Padre Bruno Costa de Medeiros",
+        endereco: "Rua Euclides Alves Caluête, 55 - Centro",
+        telefone: "(83) 99637-8316",
+        email: "paroquiasaojoseparari@gmail.com",
+        instagram: "@paroquiadesaojoseparari",
+        youtube: "",
+        padroeiroCidade: "São José", diaCidade: "19/03",
+        padroeiroParoquia: "São José", diaParoquia: "19/03",
+        horarios: [["19:30"], ["19:00"], [], ["19:00"], [], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "19:00" }]
+      },
+      {
+        cidade: "Prata",
+        nome: "Paróquia Nossa Senhora do Rosário",
+        paroco: "Padre Gustavo Ferreira de Sousa",
+        endereco: "Avenida Ananiano Ramos Galvão, 15 - Centro",
+        telefone: "(83) 99983-6323",
+        email: "nossasenhora018@gmail.com",
+        instagram: "@paroquiapratapb",
+        youtube: "https://www.youtube.com/@paroquiapratapb",
+        padroeiroCidade: "Nossa Senhora do Rosário", diaCidade: "07/10",
+        padroeiroParoquia: "Nossa Senhora do Rosário", diaParoquia: "07/10",
+        horarios: [["07:30", "19:00"], [], [], ["19:00"], [], [], []],
+        mensais: []
+      },
+      {
+        cidade: "Santa Cecília",
+        nome: "Paróquia dos Mártires São Severino e Santa Cecília",
+        paroco: "Frei Givaldo Domingos de Oliveira",
+        endereco: "Praça da Matriz, 68 - Centro",
+        telefone: "(83) 98778-4122",
+        email: "paroquiadosmartires@gmail.com",
+        instagram: "@paroquia_dos_martires",
+        youtube: "http://www.youtube.com/@paroquiadosmartires8397",
+        padroeiroCidade: "São Severino e Santa Cecília", diaCidade: "22/11",
+        padroeiroParoquia: "São Severino e Santa Cecília", diaParoquia: "22/11",
+        horarios: [["10:30", "19:30"], [], [], [], [], [], []],
+        mensais: [{ dia: 5, semanas: [1], hora: "19:30" }]
+      },
+      {
+        cidade: "Santo André",
+        nome: "Área Pastoral do Sagrado Coração de Jesus e Santo André",
+        paroco: "Padre Bruno Costa de Medeiros",
+        endereco: "Rua Fenelon Medeiros, 100 - Centro",
+        telefone: "(83) 98743-6287",
+        email: "areapastoraldesantoandre@gmail.com",
+        instagram: "@pascomsantoandre",
+        youtube: "",
+        padroeiroCidade: "Sagrado Coração de Jesus e Santo André", diaCidade: "04/06 e 30/11",
+        padroeiroParoquia: "Sagrado Coração de Jesus", diaParoquia: "04/06",
+        horarios: [["17:00"], [], [], [], ["19:00"], ["10:00"], []],
+        mensais: []
+      },
+      {
+        cidade: "São Domingos do Cariri",
+        nome: "Igreja São Domingos de Gusmão",
+        paroco: "Padre André da Silva Morais",
+        endereco: "Avenida 05 de Maio, 65 - Centro",
+        telefone: "(83) 98633-7179",
+        email: "pnscsaobento@hotmail.com",
+        instagram: "@comunidadesdg",
+        youtube: "",
+        padroeiroCidade: "São Domingos de Gusmão", diaCidade: "08/08",
+        padroeiroParoquia: "São Domingos de Gusmão", diaParoquia: "08/08",
+        horarios: [["17:00"], [], [], [], [], [], []],
+        mensais: []
+      },
+      {
+        cidade: "São José dos Cordeiros",
+        nome: "Paróquia Nossa Senhora das Dores",
+        paroco: "Padre Fagner Wellington Graciano da Silva",
+        endereco: "Rua Antero Torreão, S/N - Centro",
+        telefone: "(83) 99613-3917",
+        email: "paroquia.n.sra.dasdoressjc@gmail.com",
+        instagram: "@pascomcordeiros",
+        youtube: "",
+        padroeiroCidade: "Nossa Senhora das Dores", diaCidade: "15/09",
+        padroeiroParoquia: "Nossa Senhora das Dores", diaParoquia: "15/09",
+        horarios: [["19:30"], [], [], [], [], [], ["19:30"]],
+        mensais: [{ dia: 5, semanas: [1], hora: "09:00" }]
+      },
+      {
+        cidade: "São Sebastião de Lagoa de Roça",
+        nome: "São Sebastião",
+        paroco: "Padre Haroldo Andrade Silva",
+        endereco: "Rua José Rodrigues Coura, S/N - Centro",
+        telefone: "(83) 98805-3515",
+        email: "paroquiasaosebastiaoldr@gmail.com",
+        instagram: "@paroquiasaosebastiao1850",
+        youtube: "http://www.youtube.com/@ParoquiaSaoSebastiaoPB",
+        padroeiroCidade: "São Sebastião", diaCidade: "20/01",
+        padroeiroParoquia: "São Sebastião", diaParoquia: "20/01",
+        horarios: [["07:00", "11:00", "19:00"], [], [], [], ["19:00"], [], []],
+        mensais: []
+      },
+      {
+        cidade: "São Vicente do Seridó",
+        nome: "Paróquia de São Vicente Ferrer e Santo Antônio",
+        paroco: "Padre José Roberto Gomes das Neves",
+        endereco: "Avenida Senador Rui Carneiro, S/N - Centro",
+        telefone: "(83) 98814-7325",
+        email: "paroquiasaovicentesantoantonio@gmail.com",
+        instagram: "@pascomsaovicenteferrer",
+        youtube: "http://www.youtube.com/@PAR%C3%93QUIAS%C3%83OVICENTEFERRERESANTO",
+        padroeiroCidade: "São Vicente Ferrer", diaCidade: "05/04",
+        padroeiroParoquia: "São Vicente Ferrer e Santo Antônio", diaParoquia: "05/04 e 13/06",
+        horarios: [["08:00", "19:00"], [], [], ["19:00"], ["19:00"], [], []],
+        mensais: [
+          { dia: 5, semanas: [1], hora: "19:00" },
+          { dia: 6, semanas: [3], hora: "08:30" }
+        ]
+      }
+    ];
+
+    var nomesDosDias = [
+      "domingo", "segunda-feira", "terça-feira", "quarta-feira",
+      "quinta-feira", "sexta-feira", "sábado"
+    ];
+
+    var campoCidade = document.getElementById("cidade");
+    var campoData = document.getElementById("data");
+    var campoHorario = document.getElementById("horario");
+    var formulario = document.getElementById("formBusca");
+    var mensagem = document.getElementById("mensagem");
+    var resultados = document.getElementById("resultados");
+
+    function dataDeHoje() {
+      var hoje = new Date();
+      var mes = String(hoje.getMonth() + 1).padStart(2, "0");
+      var dia = String(hoje.getDate()).padStart(2, "0");
+      return hoje.getFullYear() + "-" + mes + "-" + dia;
+    }
+
+    function escapar(texto) {
+      var div = document.createElement("div");
+      div.textContent = texto;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    function maiusculaInicial(texto) {
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    /* ---------- Horários ---------- */
+    function horariosDoDia(p, diaDaSemana, ocorrencia) {
+      var lista = p.horarios[diaDaSemana].slice();
+
+      p.mensais.forEach(function (m) {
+        if (m.dia === diaDaSemana && m.semanas.indexOf(ocorrencia) !== -1) {
+          lista.push(m.hora);
+        }
+      });
+
+      return lista.sort();
+    }
+
+    function textoMensal(m) {
+      var feminino = m.dia !== 0 && m.dia !== 6;
+      var ordinais = m.semanas.map(function (s) {
+        return s + (feminino ? "ª" : "º");
+      }).join(" e ");
+
+      return ordinais + " " + nomesDosDias[m.dia] + " do mês";
+    }
+
+    function resumoDaSemana(p) {
+      var linhas = [];
+
+      p.horarios.forEach(function (horas, dia) {
+        if (horas.length > 0) {
+          linhas.push(maiusculaInicial(nomesDosDias[dia]) + ": " + horas.join(", "));
+        }
+      });
+
+      p.mensais.forEach(function (m) {
+        linhas.push(maiusculaInicial(textoMensal(m)) + ": " + m.hora);
+      });
+
+      return linhas.map(function (l) { return "<div>" + escapar(l) + "</div>"; }).join("");
+    }
+
+    /* ---------- Campos do formulário ---------- */
+    function preencherCidades() {
+      var cidades = [];
+
+      paroquias.forEach(function (p) {
+        if (cidades.indexOf(p.cidade) === -1) { cidades.push(p.cidade); }
+      });
+
+      cidades.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+
+      cidades.forEach(function (cidade) {
+        var opcao = document.createElement("option");
+        opcao.value = cidade;
+        opcao.textContent = cidade;
+        campoCidade.appendChild(opcao);
+      });
+    }
+
+    function preencherHorarios() {
+      var todos = [];
+
+      function adicionar(hora) {
+        if (todos.indexOf(hora) === -1) { todos.push(hora); }
+      }
+
+      paroquias.forEach(function (p) {
+        p.horarios.forEach(function (dia) { dia.forEach(adicionar); });
+        p.mensais.forEach(function (m) { adicionar(m.hora); });
+      });
+
+      todos.sort().forEach(function (hora) {
+        var opcao = document.createElement("option");
+        opcao.value = hora;
+        opcao.textContent = hora;
+        campoHorario.appendChild(opcao);
+      });
+    }
+
+    /* ---------- Ficha ---------- */
+    function dado(rotulo, valorHtml, largo) {
+      if (!valorHtml) { return ""; }
+
+      return (
+        '<div class="dado' + (largo ? " dado-largo" : "") + '">' +
+          '<span class="rotulo">' + rotulo + "</span>" + valorHtml +
+        "</div>"
+      );
+    }
+
+    function padroeiro(nome, dia) {
+      if (!nome) { return ""; }
+      return escapar(nome) + (dia ? " – " + escapar(dia) : "");
+    }
+
+    function linkTelefone(telefone) {
+      if (!telefone) { return ""; }
+      var numeros = telefone.replace(/\D/g, "");
+      return '<a href="tel:+55' + numeros + '">' + escapar(telefone) + "</a>";
+    }
+
+    function linkEmail(email) {
+      if (!email) { return ""; }
+      return '<a href="mailto:' + escapar(email) + '">' + escapar(email) + "</a>";
+    }
+
+    function linkInstagram(usuario) {
+      if (!usuario) { return ""; }
+      var nome = usuario.replace("@", "");
+      return (
+        '<a href="https://www.instagram.com/' + escapar(nome) +
+        '/" target="_blank" rel="noopener">' + escapar(usuario) + "</a>"
+      );
+    }
+
+    function linkYoutube(url) {
+      if (!url) { return ""; }
+      var endereco = /^https?:\/\//i.test(url) ? url : "https://" + url;
+      return (
+        '<a href="' + escapar(endereco) +
+        '" target="_blank" rel="noopener">Canal no YouTube</a>'
+      );
+    }
+
+    /* Endereço + botão "Mapa" que abre o Google Maps em nova aba */
+    function enderecoComMapa(p) {
+      if (!p.endereco) { return ""; }
+
+      var busca = p.nome + ", " + p.endereco + ", " + p.cidade + ", Paraíba, Brasil";
+      var urlMapa =
+        "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(busca);
+
+      return (
+        '<span class="endereco-linha">' +
+          '<span class="endereco-texto">' + escapar(p.endereco) + "</span>" +
+          '<a class="link-mapa" href="' + escapar(urlMapa) + '"' +
+            ' target="_blank" rel="noopener"' +
+            ' title="Ver no Google Maps"' +
+            ' aria-label="Ver ' + escapar(p.nome) + ' no Google Maps (abre em nova aba)">' +
+            '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
+              '<path fill="#ffffff" fill-rule="evenodd" d="M12 2C7.6 2 4 5.5 4 9.9c0 5.6 6.4 11.5 7.3 12.3.4.3.9.3 1.3 0 .9-.8 7.4-6.7 7.4-12.3C20 5.5 16.4 2 12 2zM12 6.8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path>' +
+            "</svg>" +
+            "<span>Mapa</span>" +
+          "</a>" +
+        "</span>"
+      );
+    }
+
+    function criarFicha(p, horas, dataBR, nomeDia) {
+      var chips = horas.map(function (h) {
+        return '<span class="hora">' + escapar(h) + "</span>";
+      }).join("");
+
+      return (
+        '<article class="resultado">' +
+          "<h3>" + escapar(p.nome) + "</h3>" +
+          '<p class="cidade-ficha">' + escapar(p.cidade) + "</p>" +
+          '<div class="ficha-dados">' +
+            dado("Pároco", escapar(p.paroco)) +
+            dado("Telefone / WhatsApp", linkTelefone(p.telefone)) +
+            dado("Endereço da matriz", enderecoComMapa(p), true) +
+            dado("E-mail", linkEmail(p.email)) +
+            dado("Instagram", linkInstagram(p.instagram)) +
+            dado("YouTube", linkYoutube(p.youtube)) +
+            dado("Padroeiro da cidade", padroeiro(p.padroeiroCidade, p.diaCidade)) +
+            dado("Padroeiro da paróquia", padroeiro(p.padroeiroParoquia, p.diaParoquia)) +
+          "</div>" +
+          '<p class="horarios"><strong>Missas em ' + dataBR + " (" + nomeDia + "):</strong><br>" +
+            chips +
+          "</p>" +
+          '<details class="semana">' +
+            "<summary>Ver todos os horários da semana</summary>" +
+            '<div class="linhas">' + resumoDaSemana(p) + "</div>" +
+          "</details>" +
+        "</article>"
+      );
+    }
+
+    function mostrar(texto, tipo) {
+      mensagem.textContent = texto;
+      mensagem.className = tipo;
+    }
+
+    /* ---------- Busca ---------- */
+    formulario.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+
+      mensagem.textContent = "";
+      mensagem.className = "";
+      resultados.innerHTML = "";
+
+      var cidade = campoCidade.value;
+      var data = campoData.value;
+      var horario = campoHorario.value;
+
+      if (!cidade) {
+        mostrar("Escolha uma cidade ou “Todas as cidades”.", "mensagem-erro");
+        campoCidade.focus();
+        return;
+      }
+
+      if (!data) {
+        mostrar("Escolha a data da missa.", "mensagem-erro");
+        campoData.focus();
+        return;
+      }
+
+      var partes = data.split("-");
+      var diaDoMes = Number(partes[2]);
+      var diaDaSemana = new Date(
+        Number(partes[0]), Number(partes[1]) - 1, diaDoMes
+      ).getDay();
+      var ocorrencia = Math.ceil(diaDoMes / 7);
+      var dataBR = partes[2] + "/" + partes[1] + "/" + partes[0];
+      var nomeDia = nomesDosDias[diaDaSemana];
+
+      var encontrados = [];
+
+      paroquias.forEach(function (p) {
+        if (cidade !== "TODAS" && p.cidade !== cidade) { return; }
+
+        var lista = horariosDoDia(p, diaDaSemana, ocorrencia).filter(function (hora) {
+          return !horario || hora === horario;
+        });
+
+        if (lista.length > 0) {
+          encontrados.push({ paroquia: p, horas: lista });
+        }
+      });
+
+      if (encontrados.length === 0) {
+        var onde = cidade === "TODAS" ? "nas cidades cadastradas" : "em " + cidade;
+        var quando = horario ? " às " + horario : "";
+        mostrar(
+          "Não há missa " + onde + " em " + dataBR + " (" + nomeDia + ")" + quando + ".",
+          "mensagem-info"
+        );
+        return;
+      }
+
+      mostrar(
+        encontrados.length === 1
+          ? "Encontramos 1 local com missa em " + dataBR + " (" + nomeDia + ")."
+          : "Encontramos " + encontrados.length + " locais com missa em " +
+            dataBR + " (" + nomeDia + ").",
+        "mensagem-info"
+      );
+
+      resultados.innerHTML = encontrados.map(function (item) {
+        return criarFicha(item.paroquia, item.horas, dataBR, nomeDia);
+      }).join("");
+    });
+
+    formulario.addEventListener("reset", function () {
+      mensagem.textContent = "";
+      mensagem.className = "";
+      resultados.innerHTML = "";
+      setTimeout(function () { campoData.value = dataDeHoje(); }, 0);
+    });
+
+    campoData.value = dataDeHoje();
+    preencherCidades();
+    preencherHorarios();
+  </script>
+</body>
+</html>

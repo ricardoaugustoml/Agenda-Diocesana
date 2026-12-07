@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missas, Confissões e Batismo | Diocese de Campina Grande</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=Mulish:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #08004a;
+      --dourado: #d6b86c;
+      --azul-texto: #174a7c;
+      --fundo: #f3f4f8;
+      --borda: #d8d8d8;
+      --texto: #222;
+      --branco: #fff;
+      --fonte-titulo: "Alegreya", Georgia, "Times New Roman", serif;
+      --fonte-rodape: "Mulish", Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      background: var(--branco);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Cabeçalho ---------- */
+    .cabecalho {
+      background: var(--azul);
+      color: var(--branco);
+    }
+
+    .cabecalho-interno {
+      width: min(1300px, 94%);
+      min-height: 260px;
+      margin: 0 auto;
+      padding: 30px 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .redes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .rede {
+      display: block;
+      width: 52px;
+      height: 52px;
+      background-image: url("Imagem.jpg");
+      background-repeat: no-repeat;
+      background-size: 1785px 937px;
+      background-position-y: -122px;
+      mix-blend-mode: lighten;
+    }
+
+    .rede-facebook  { background-position-x: -300px; }
+    .rede-instagram { background-position-x: -353px; }
+    .rede-twitter   { background-position-x: -405px; }
+    .rede-youtube   { background-position-x: -457px; }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brasao {
+      width: 130px;
+      height: 161px;
+      flex: 0 0 130px;
+      background-image: url("Imagem.jpg");
+      background-repeat: no-repeat;
+      background-size: 1700px 893px;
+      background-position: -657px -63px;
+      mix-blend-mode: lighten;
+    }
+
+    .brasao.com-arquivo {
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+      mix-blend-mode: normal;
+    }
+
+    .brasao.largo {
+      width: 360px;
+      height: 140px;
+      flex: 0 0 360px;
+    }
+
+    .marca.sem-texto .marca-texto { display: none; }
+
+    .marca-texto {
+      font-family: var(--fonte-titulo);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .marca-texto strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .busca-site {
+      justify-self: end;
+      width: min(290px, 100%);
+      display: flex;
+      border: 2px solid var(--branco);
+    }
+
+    .busca-site input {
+      flex: 1;
+      min-width: 0;
+      height: 58px;
+      padding: 0 12px;
+      border: 0;
+      color: var(--branco);
+      background: transparent;
+      font: inherit;
+      font-size: 20px;
+    }
+
+    .busca-site input::placeholder { color: #dcdcdc; }
+
+    .busca-site button {
+      width: 54px;
+      border: 0;
+      color: var(--branco);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .busca-site svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    /* ---------- Menu dourado ---------- */
+    .menu { background: var(--dourado); }
+
+    .menu ul {
+      width: min(1300px, 94%);
+      min-height: 62px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px 26px;
+      list-style: none;
+    }
+
+    .menu a {
+      color: var(--branco);
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Página ---------- */
+    .pagina {
+      width: min(1300px, 94%);
+      margin: 28px auto 50px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .aba {
+      display: inline-block;
+      margin-left: 44px;
+      padding: 12px 26px;
+      color: var(--branco);
+      background: var(--azul);
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .titulo-pagina {
+      padding: 18px 20px 16px;
+      background: var(--fundo);
+      border-bottom: 4px solid var(--dourado);
+    }
+
+    .titulo-pagina h1 {
+      margin: 0;
+      color: var(--azul-texto);
+      font-size: 40px;
+      line-height: 1.2;
+    }
+
+    .titulo-pagina p { margin: 6px 0 0; font-size: 17px; }
+
+    .area {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--fundo);
+    }
+
+    .painel {
+      padding: 28px;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+    }
+
+    .painel h2 {
+      margin: 0 0 18px;
+      color: var(--azul-texto);
+      font-size: 32px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .instrucao {
+      margin: 0 0 24px;
+      padding: 14px 18px;
+      background: #eaf1f8;
+      border-left: 6px solid var(--azul-texto);
+      border-radius: 4px;
+    }
+
+    /* ---------- Três opções: Missas, Confissões e Batismo ---------- */
+    .opcoes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .opcao {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px 26px;
+      color: var(--texto);
+      text-align: center;
+      text-decoration: none;
+      background: var(--branco);
+      border: 2px solid var(--borda);
+      border-top: 8px solid var(--dourado);
+      border-radius: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opcao:hover {
+      transform: translateY(-4px);
+      border-color: var(--azul-texto);
+      border-top-color: var(--dourado);
+      box-shadow: 0 8px 20px rgba(8, 0, 74, 0.15);
+    }
+
+    .opcao:focus {
+      outline: 3px solid #e2b93b;
+      outline-offset: 3px;
+    }
+
+    .opcao-icone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 18px;
+      background: var(--azul);
+      border: 3px solid var(--dourado);
+      border-radius: 50%;
+    }
+
+    .opcao-icone svg {
+      width: 50px;
+      height: 50px;
+      fill: none;
+      stroke: #f1e6c4;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .opcao h3 {
+      margin: 0 0 10px;
+      color: var(--azul-texto);
+      font-family: var(--fonte-titulo);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .opcao p {
+      flex: 1;
+      margin: 0 0 20px;
+      font-size: 18px;
+    }
+
+    .opcao-acessar {
+      display: inline-block;
+      padding: 12px 26px;
+      color: var(--branco);
+      background: var(--azul-texto);
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .opcao:hover .opcao-acessar { background: #0f3a63; }
+
+    /* ---------- 7 cards laterais ---------- */
+    .lateral {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cartao {
+      position: relative;
+      height: 146px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 14px;
+      color: var(--branco);
+      background: #1c1530;
+      text-decoration: none;
+    }
+
+    .cartao:focus,
+    .busca-site input:focus,
+    .busca-site button:focus,
+    .rodape a:focus {
+      outline: 3px solid #e2b93b;
+      outline-offset: 2px;
+    }
+
+    .cartao .foto-biblia {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cartao::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(90deg, rgba(28, 18, 58, 0.55) 0%, rgba(28, 18, 58, 0.15) 70%),
+        rgba(28, 18, 58, 0.25);
+    }
+
+    .cartao:hover::after {
+      background:
+        linear-gradient(90deg, rgba(28, 18, 58, 0.35) 0%, rgba(28, 18, 58, 0) 70%);
+    }
+
+    .cartao .icone {
+      position: relative;
+      z-index: 1;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+    }
+
+    .cartao .icone .traco {
+      fill: none;
+      stroke: var(--branco);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cartao .icone .cheio { fill: var(--branco); }
+
+    .cartao .icone .detalhe {
+      fill: none;
+      stroke: #1c1530;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .cartao-texto {
+      position: relative;
+      z-index: 1;
+      font-family: var(--fonte-titulo);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.12;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ---------- Barra inferior (rodapé) ---------- */
+    .rodape {
+      position: relative;
+      color: var(--branco);
+      background: var(--azul);
+      font-family: var(--fonte-rodape);
+    }
+
+    .rodape-interno {
+      width: min(1100px, 94%);
+      margin: 0 auto;
+      padding: 28px 0 0;
+      display: grid;
+      grid-template-columns: auto auto 320px;
+      column-gap: 60px;
+      justify-content: center;
+      align-items: start;
+    }
+
+    .rodape .marca { margin-top: 26px; }
+
+    .rodape .marca-texto {
+      font-size: 36px;
+      font-weight: 400;
+    }
+
+    .rodape .marca-texto strong {
+      margin-top: 4px;
+      font-size: 46px;
+      font-weight: 800;
+    }
+
+    .rodape-links h2 {
+      margin: 0 0 6px;
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .rodape-links ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rodape-links a {
+      color: var(--branco);
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+
+    .rodape-links a:hover { text-decoration: underline; }
+
+    .rodape-contato {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .rodape-redes {
+      display: flex;
+      gap: 4px;
+    }
+
+    .rodape-redes a {
+      display: block;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+
+    .rodape-redes svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rodape-redes .aro {
+      fill: #1a1550;
+      stroke: var(--dourado);
+      stroke-width: 2.5;
+    }
+
+    .rodape-redes .aro-youtube {
+      fill: #d41f33;
+      stroke: none;
+    }
+
+    .rodape-redes .glifo {
+      fill: #f1e6c4;
+      stroke: none;
+    }
+
+    .rodape-redes .glifo-linha {
+      fill: none;
+      stroke: #f1e6c4;
+      stroke-width: 1.8;
+    }
+
+    .rodape-redes .glifo-youtube { fill: var(--branco); }
+    .rodape-redes .glifo-youtube-seta { fill: #d41f33; }
+
+    .fale-conosco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 320px;
+      max-width: 100%;
+      height: 52px;
+      color: var(--branco);
+      background: #a58a5f;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .fale-conosco:hover { background: #937a52; }
+
+    .rodape-copyright {
+      margin: 0;
+      padding: 34px 20px 22px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .rodape-seta {
+      position: absolute;
+      right: 3%;
+      bottom: 22px;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: var(--branco);
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Telas menores ---------- */
+    @media (max-width: 1100px) {
+      .opcoes { grid-template-columns: 1fr; }
+
+      .opcao {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 22px;
+        text-align: left;
+      }
+
+      .opcao-icone { margin-bottom: 0; }
+
+      .opcao-texto { flex: 1 1 260px; }
+
+      .opcao-acessar { margin-top: 12px; }
+    }
+
+    @media (max-width: 980px) {
+      .cabecalho-interno {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .busca-site { justify-self: center; }
+
+      .pagina { grid-template-columns: 1fr; }
+
+      .lateral { grid-template-columns: 1fr 1fr; }
+
+      .menu ul { justify-content: center; }
+
+      .rodape-interno {
+        grid-template-columns: 1fr;
+        row-gap: 26px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .rodape .marca { margin-top: 0; }
+
+      .rodape-contato { margin-top: 0; }
+
+      .rodape-seta { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 18px; }
+
+      .brasao {
+        width: 90px;
+        height: 111px;
+        flex-basis: 90px;
+        background-size: 1177px 618px;
+        background-position: -455px -44px;
+      }
+
+      .brasao.com-arquivo {
+        background-size: contain;
+        background-position: center;
+      }
+
+      .brasao.largo {
+        width: 240px;
+        height: 95px;
+        flex-basis: 240px;
+      }
+
+      .marca-texto { font-size: 28px; }
+      .marca-texto strong { font-size: 40px; }
+
+      .rodape .marca-texto { font-size: 26px; }
+      .rodape .marca-texto strong { font-size: 34px; }
+
+      .titulo-pagina h1 { font-size: 28px; }
+      .painel { padding: 18px; }
+      .painel h2 { font-size: 23px; }
+      .aba { margin-left: 12px; font-size: 24px; }
+
+      .opcao {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .opcao h3 { font-size: 32px; }
+
+      .lateral { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <div class="redes">
+        <a class="rede rede-facebook" href="#" aria-label="Facebook"></a>
+        <a class="rede rede-instagram" href="#" aria-label="Instagram"></a>
+        <a class="rede rede-twitter" href="#" aria-label="Twitter"></a>
+        <a class="rede rede-youtube" href="#" aria-label="YouTube"></a>
+      </div>
+
+      <div class="marca">
+        <div class="brasao" role="img" aria-label="Brasão da Diocese de Campina Grande"></div>
+        <div class="marca-texto">
+          Diocese de
+          <strong>Campina<br>Grande</strong>
+        </div>
+      </div>
+
+      <form class="busca-site" role="search" onsubmit="return false;">
+        <input type="search" placeholder="Pesquise..." aria-label="Pesquisar no site">
+        <button type="submit" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="6"></circle>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <ul>
+      <li><a href="#">Diocese CG ↓</a></li>
+      <li><a href="#">Atendimento nas paróquias</a></li>
+      <li><a href="#">Vicariatos e comissões ↓</a></li>
+      <li><a href="#">Formação ↓</a></li>
+      <li><a href="#">Documentos ↓</a></li>
+      <li><a href="#">Pastorais e movimentos ↓</a></li>
+    </ul>
+  </nav>
+
+  <main class="pagina">
+    <section>
+      <div class="aba">Missas, Confissões e Batismo</div>
+
+      <div class="titulo-pagina">
+        <h1>Diocese de Campina Grande</h1>
+        <p>Informações de missas, confissões e batismo</p>
+      </div>
+
+      <div class="area">
+        <div class="painel">
+          
+
+          <p class="instrucao">
+            Escolha abaixo a informação que você procura.
+          </p>
+
+          <div class="opcoes">
+
+            <!-- Missas -->
+            <a class="opcao" href="missas.html">
+              <div class="opcao-icone">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 6v36"></path>
+                  <path d="M14 17h20"></path>
+                </svg>
+              </div>
+              <div class="opcao-texto">
+                <h3>Missas</h3>
+                <p>Consulte os horários das missas por cidade, data e horário.</p>
+              </div>
+              <span class="opcao-acessar">Acessar</span>
+            </a>
+
+            <!-- Confissões -->
+            <a class="opcao" href="confissoes.html">
+              <div class="opcao-icone">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M8 10h32a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H22l-9 8v-8H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"></path>
+                  <path d="M15 17h18"></path>
+                  <path d="M15 24h12"></path>
+                </svg>
+              </div>
+              <div class="opcao-texto">
+                <h3>Confissões</h3>
+                <p>Consulte os horários de confissões nas paróquias.</p>
+              </div>
+              <span class="opcao-acessar">Acessar</span>
+            </a>
+
+            <!-- Batismo -->
+            <a class="opcao" href="batismo.html">
+              <div class="opcao-icone">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 6C24 6 12 19.500 12 29a12 12 0 0 0 24 0C36 19.500 24 6 24 6z"></path>
+                  <path d="M18 30a6 6 0 0 0 6 6"></path>
+                </svg>
+              </div>
+              <div class="opcao-texto">
+                <h3>Batismo</h3>
+                <p>Veja as informações sobre o batismo nas paróquias.</p>
+              </div>
+              <span class="opcao-acessar">Acessar</span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="lateral" aria-label="Links da Diocese">
+
+      <!-- 1. Paróquias -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5"></circle>
+          <polyline class="traco" points="12,6.5 12,12 15.8,14.2"></polyline>
+        </svg>
+        <span class="cartao-texto">Paróquias</span>
+      </a>
+
+      <!-- 2. Missas, Confissões e Batismo (esta página) -->
+      <a class="cartao" href="index.html">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5"></circle>
+          <polyline class="traco" points="12,6.5 12,12 15.8,14.2"></polyline>
+        </svg>
+       <span class="cartao-texto">Missas,<br>Confissões<br>e Batismo</span>
+      </gr_replace>
+      </a>
+
+      <!-- 3. Programa Hora Católica -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5"></circle>
+          <polyline class="traco" points="12,6.5 12,12 15.8,14.2"></polyline>
+        </svg>
+        <span class="cartao-texto">Programa Hora<br>Católica</span>
+      </a>
+
+      <!-- 4. Programa Bom dia Irmãos -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="cheio" d="M4 2h16v20l-2.7-1.8L14.7 22l-2.7-1.8L9.3 22l-2.6-1.8L4 22z"></path>
+          <line class="detalhe" x1="8" y1="7.5" x2="16" y2="7.5"></line>
+          <line class="detalhe" x1="8" y1="11.5" x2="16" y2="11.5"></line>
+          <line class="detalhe" x1="8" y1="15.5" x2="16" y2="15.5"></line>
+        </svg>
+        <span class="cartao-texto">Programa Bom<br>dia Irmãos</span>
+      </a>
+
+      <!-- 5. Downloads -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="traco" cx="12" cy="12" r="9.5" stroke-dasharray="3.4 2.6"></circle>
+          <line class="traco" x1="12" y1="6.5" x2="12" y2="15"></line>
+          <polyline class="traco" points="8.2,11.6 12,15.4 15.8,11.6"></polyline>
+        </svg>
+        <span class="cartao-texto">Downloads</span>
+      </a>
+
+      <!-- 6. Os 250 anos da Matriz -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="cheio" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
+          <path class="detalhe" d="M14 2.5V8h5.5"></path>
+          <line class="detalhe" x1="8" y1="13" x2="16" y2="13"></line>
+          <line class="detalhe" x1="8" y1="17" x2="14" y2="17"></line>
+        </svg>
+        <span class="cartao-texto">Os 250 anos da<br>Matriz</span>
+      </a>
+
+      <!-- 7. Hinário Litúrgico -->
+      <a class="cartao" href="#">
+        <img class="foto-biblia" src="bibliaabertapng.png" alt="" onerror="this.style.display='none'">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="cheio" d="M6 2h12v20l-6-4.4L6 22z"></path>
+        </svg>
+        <span class="cartao-texto">Hinário<br>Litúrgico</span>
+      </a>
+
+    </aside>
+  </main>
+
+  <!-- ---------- Barra inferior ---------- -->
+  <footer class="rodape">
+    <div class="rodape-interno">
+
+      <div class="marca">
+        <div class="brasao" role="img" aria-label="Brasão da Diocese de Campina Grande"></div>
+        <div class="marca-texto">
+          Diocese de
+          <strong>Campina<br>Grande</strong>
+        </div>
+      </div>
+
+      <nav class="rodape-links" aria-label="Diocese CG">
+        <h2>Diocese CG</h2>
+        <ul>
+          <li><a href="#">Cúria Diocesana</a></li>
+          <li><a href="#">O Clero</a></li>
+          <li><a href="#">Padroeira</a></li>
+          <li><a href="#">Congregações</a></li>
+          <li><a href="#">Seminários</a></li>
+          <li><a href="#">Paróquias</a></li>
+          <li><a href="#">Locais para eventos</a></li>
+        </ul>
+      </nav>
+
+      <div class="rodape-contato">
+        <div class="rodape-redes">
+
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro" cx="24" cy="24" r="21.5"></circle>
+              <path class="glifo" transform="translate(12 12)" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21z"></path>
+            </svg>
+          </a>
+
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro" cx="24" cy="24" r="21.5"></circle>
+              <rect class="glifo-linha" x="15" y="15" width="18" height="18" rx="5"></rect>
+              <circle class="glifo-linha" cx="24" cy="24" r="4.4"></circle>
+              <circle class="glifo" cx="29.4" cy="18.6" r="1.1"></circle>
+            </svg>
+          </a>
+
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro" cx="24" cy="24" r="21.5"></circle>
+              <path class="glifo" transform="translate(12 12)" d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.3 1.8-2.2-.8.5-1.7.8-2.6 1-.7-.8-1.8-1.3-3-1.3-2.3 0-4.1 1.8-4.1 4.1 0 .3 0 .6.1.9-3.4-.2-6.4-1.8-8.4-4.3-.4.6-.6 1.3-.6 2.1 0 1.4.7 2.7 1.8 3.4-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2 2.8 3.8 2.8-1.4 1.1-3.2 1.8-5.1 1.8-.3 0-.7 0-1-.1 1.8 1.2 4 1.8 6.3 1.8 7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z"></path>
+            </svg>
+          </a>
+
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="aro-youtube" cx="24" cy="24" r="23"></circle>
+              <rect class="glifo-youtube" x="12.5" y="16" width="23" height="16" rx="5"></rect>
+              <path class="glifo-youtube-seta" d="M21 20.2v7.6l7-3.8z"></path>
+            </svg>
+          </a>
+
+        </div>
+
+        <a class="fale-conosco" href="#">Fale conosco</a>
+      </div>
+
+    </div>
+
+    <p class="rodape-copyright">Copyright - Diocese de Campina Grande - PB</p>
+
+    <svg class="rodape-seta" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 3.5v17l13-8.5z"></path>
+    </svg>
+  </footer>
+
+  <script>
+    /* Brasão (cabeçalho e rodapé): arquivos locais primeiro, depois o site da Diocese */
+    function procurarImagem(caminhos, aoEncontrar) {
+      var i = 0;
+
+      function tentar() {
+        if (i >= caminhos.length) { return; }
+
+        var teste = new Image();
+        teste.onload = function () { aoEncontrar(caminhos[i], teste); };
+        teste.onerror = function () { i++; tentar(); };
+        teste.src = caminhos[i];
+      }
+
+      tentar();
+    }
+
+    procurarImagem(
+      [
+        "brasao-diocese.png", "brasao.png", "logo-diocese.png", "logo.png",
+        "imagens/brasao-diocese.png", "img/brasao-diocese.png",
+        "images/brasao-diocese.png", "assets/brasao-diocese.png",
+        "https://diocesecg.org/_next/image?url=%2Fimages%2Flogo.png&w=384&q=75",
+        "https://diocesecg.org/images/logo.png"
+      ],
+      function (caminho, imagem) {
+        var brasoes = document.querySelectorAll(".brasao");
+        var largo = imagem.naturalWidth / imagem.naturalHeight > 1.6;
+
+        Array.prototype.forEach.call(brasoes, function (brasao) {
+          brasao.style.backgroundImage = 'url("' + caminho + '")';
+          brasao.classList.add("com-arquivo");
+
+          if (largo) {
+            brasao.classList.add("largo");
+            var marca = brasao.closest(".marca");
+            if (marca) { marca.classList.add("sem-texto"); }
+          }
+        });
+      }
+    );
+  </script>
+</body>
+</html>
